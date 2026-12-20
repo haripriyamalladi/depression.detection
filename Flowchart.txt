@@ -1,0 +1,127 @@
+Note: 
+======
+1. The 1st dataset that was used in the paper is not available publicly so we used similar dataset.
+
+2. The first dataset is a student depression dataset, while the second dataset is a survey conducted during COVID. so we use only the first dataset for predicting student depression in the frontend.
+
+
+
+Dataset 1 : https://www.kaggle.com/datasets/ikynahidwin/depression-student-dataset
+==========
+
+1. Importing the packages
+2. Exploring the dataset
+	- Depression Student Dataset
+3. Data Preprocessing
+	- Remove the Null values
+	- Remove the Duplicates
+4. Label Encoding
+	- Convert the values String to Integer
+5. Resampling the data
+	- SMOTE
+6. Feature Elimination
+	- using RFECV with StratifiedKFold
+7. Data Visulization
+	- ANOVA F-value for Each Feature (Resampled Data)
+	- Depression Sample Outcome
+	- Correlation Matrix
+8. Build the Classification models
+		- RandomForest
+		- GradientBoosting
+		- DecisionTree
+		- GaussianNB
+		- LogisticRegression
+		- ExtraTrees
+		- SVM
+		- XGBoost
+		- LGBM
+		- CatBoost
+		- SGD
+		- LASSO
+		- MLP
+		- Proposed Model (Three Stage of the Ensemble Model)
+	- Extension
+		- MinMax Scaler
+		- Models:
+			- VotingClassifier("LR","NB","MLP","LASSO")
+			- StackingClassifier ("LR","NB","MLP","LASSO")
+
+	
+9. Training the model
+9. Comparing the models with accuracy, precision, recall, f1 score, ROC-AUC, kappa, LogLoss
+10. Comparison Graphs are generated with scores of all models.
+11. Save the best trained model
+12. Explainable AI (XAI) Visualizations
+	- Using LIME and SHAP
+
+Dataset 2: https://www.sciencedirect.com/science/article/pii/S2352340921006314
+==========
+
+1. Importing the packages
+2. Exploring the dataset
+	- Mental Health Dataset
+	- Create target column using Kmeans Clustering. 
+3. Data Preprocessing
+	- Remove the Null values
+	- Remove the Duplicates
+4. Label Encoding
+	- Convert the values String to Integer
+5. Resampling the data
+	- SMOTE
+6. Feature Elimination
+	- using RFECV with StratifiedKFold
+7. Data Visulization
+	- ANOVA F-value for Each Feature (SMOTE Data)
+	- Depression Sample Outcome
+8. Build the Classification models
+		- RandomForest
+		- GradientBoosting
+		- DecisionTree
+		- GaussianNB
+		- LogisticRegression
+		- ExtraTrees
+		- SVM
+		- XGBoost
+		- LGBM
+		- CatBoost
+		- SGD
+		- LASSO
+		- MLP
+		- Proposed Model (Three Stage of the Ensemble Model)
+	- Extension
+		- Standard Scaler
+		- RFE
+		- Models:
+			- VotingClassifier("XGB","LGBM","GB","CAT")
+	
+9. Training the model
+9. Comparing the models with accuracy, precision, recall, f1 score, ROC-AUC, kappa, LogLoss
+10. Comparison Graphs are generated with scores of all models.
+11. Save the best trained model
+12. Explainable AI (XAI) Visualizations
+	- Using LIME and SHAP
+
+Front-end:
+==========
+1. Frontend is developed with help of Flask Framework, along with Registration and Login setup with support of SQLite DB 
+2. For the frontend we used the data for prediction 
+3. User gives input as Feature Values 
+4. The given input is preprocessed for prediction 
+5. Trained model is used for prediction 
+6. Final outcome is displayed through frontend
+
+
+Extension:
+==========
+
+This paper introduces DDNet, a three-stage stacked ensemble model designed for depression detection among university students. It integrates multiple MLPs, SGD, CatBoost, and a LASSO meta-classifier.
+Evaluated on two datasets, the model achieved 98.98% and 99.16% accuracy, supported by statistical validation, SHAP-based interpretability.
+
+As an extension, We applied the same concept using two depression detection datasets.
+For Dataset-1, we used a similar dataset, applied MinMax scaling, and evaluated Voting and Stacking models, achieving 98.0% accuracy.
+For Dataset-2, we used StandardScaler, selected the top 15 features using RFE, and applied a Voting Classifier, achieving 99.3% accuracy.
+
+Additionally, we employed XAI techniques such as LIME to explain the importance of feature values used in the predictions.
+
+Along with this extension we used Flask Framework for UI for user provides input for prediction using trained models for dataset.
+

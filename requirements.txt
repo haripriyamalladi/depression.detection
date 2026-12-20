@@ -1,0 +1,33 @@
+# anaconda version: 2023.03-1 (python version: 3.10.9)
+
+# anaconda application link: https://repo.anaconda.com/archive/Anaconda3-2023.03-1-Windows-x86_64.exe
+
+# Note: install packages one by one
+
+joblib==1.4.2
+numpy==1.24.3
+pandas==1.5.3
+Flask==2.2.2
+scikit-learn==1.0.2
+shap==0.46.0
+lime==0.2.0.1
+Werkzeug==2.2.2
+MarkupSafe==2.1.1
+lightgbm==4.5.0
+catboost==1.2.7
+xgboost==2.1.2
+jinja2==3.1.2
+protobuf==3.20.3
+scipy==1.10.1
+itsdangerous==2.0.1
+imbalanced-learn==0.10.1
+matplotlib==3.7.0
+lime==  0.2.0.1
+shap==0.46.0
+
+
+
+####If Jupyter NOtebook is not working then install this packages
+
+#pip install --upgrade jupyterhub
+#pip install --upgrade --user nbconvert
